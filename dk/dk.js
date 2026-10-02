@@ -202,6 +202,32 @@ DK.keyboards["gdcR"] = {
         ],
     ]
 };
+DK.keyboards["3x5"] = {
+    spans: "wide",
+    board: [
+        [
+            _DK({key:"q"}),
+            _DK({key:"w"}),
+            _DK({key:"e"}),
+            _DK({key:"r"}),
+            _DK({key:"t"}),
+        ],
+        [
+            _DK({key:"a"}),
+            _DK({key:"s"}),
+            _DK({key:"d"}),
+            _DK({key:"f"}),
+            _DK({key:"g"}),
+        ],
+        [
+            _DK({key:"z"}),
+            _DK({key:"x"}),
+            _DK({key:"c"}),
+            _DK({key:"v"}),
+            _DK({key:"b"}),
+        ],
+    ]
+};
 DK.keyboards["dpad"] = {
     spans: "left",
     keycss: "font-family:monospace;font-size:300%;",
