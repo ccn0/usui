@@ -4,7 +4,7 @@
 */
 
 const DK = {
-    version: "0D02usui0.033beta",
+    version: "0D03usui0.034beta",
     theme: "USUI_popup_T_defaultdark",
     keyboards: {
         "QWERTY":{
@@ -46,6 +46,17 @@ const DK = {
         let popupContainer;
         let dropdownPrime = [
             ...(keyboard.dropdownActions ?? []),
+            {
+                text:"Toggle Lock",
+                title:"Toggles Locking Digital Keys Window",
+                action: () => {
+                    if (popupContainer.dataset.locked == "true") {
+                        delete popupContainer.dataset.locked;
+                    } else {
+                        popupContainer.dataset.locked = "true";
+                    }
+                }
+            },
             {
                 text:"Close",
                 title:"Close Digital Keys",

@@ -4,7 +4,7 @@
 */
 
 const USUI = {
-    version: "0.033beta",
+    version: "0.034beta",
     popups: [],
     defaultpos: ["0","0"],
     __position__: ["0","0"],
@@ -154,6 +154,7 @@ const USUI = {
         fencing: false,
         theme: "USUI_popup_T_DEFAULT",
         handle: undefined,
+        locked: false,
         classes: [],
     }) => {
         const popupContainer = document.createElement("div");
@@ -164,6 +165,7 @@ const USUI = {
             ...("theme" in params ? [params.theme] : [])
         );
         popupContainer.id = params.id ?? "unknownPopup";
+        if (params.locked) popupContainer.dataset.locked = true;
         if (params.stay) {
             popupContainer.style.left = USUI.position[0];
             popupContainer.style.top = USUI.position[1];
@@ -266,6 +268,7 @@ const USUI = {
         handle.addEventListener("mousedown", (e) => {
             e.preventDefault();
             e.stopPropagation();
+            if (popupContainer.dataset.locked) return;
             isDragging = true;
             initialX = e.clientX;
             initialY = e.clientY;
@@ -273,6 +276,7 @@ const USUI = {
         });
 
         handle.addEventListener("touchstart", (e) => {
+            if (popupContainer.dataset.locked) return;
             isDragging = true;
             initialX = e.touches[0].clientX;
             initialY = e.touches[0].clientY;
