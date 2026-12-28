@@ -4,7 +4,7 @@
 */
 
 const DK = {
-    version: "0D00usui0.033beta",
+    version: "0D01usui0.033beta",
     theme: "USUI_popup_T_defaultdark",
     keyboards: {
         "QWERTY":{
@@ -59,6 +59,7 @@ const DK = {
             stay: false, 
             position: ["0","0"],
             id: "dkboard",
+            classes: ["USUI_M_dkboard"],
             title: "Digital Keys",
             theme: DK.theme,
             buttons: [
