@@ -31,6 +31,7 @@
     </style>
     <script src="./usui/USUI.js"></script>
     <link rel="stylesheet" href="./usui/USUI.css">
+    <script src="./usui/DK.js"></script>
 </head>
 <body>
     <noscript>this is a javascript library toolkit thing, you could probably guess why this is showing up</noscript>
@@ -79,6 +80,15 @@
                     }
                 },
                 {
+                    text:"dk test",
+                    title:"opens the numpadex dk new dk test",
+                    action:()=>{
+                        document.addEventListener("keydown",(e)=>{console.log(e.key)});
+                        document.addEventListener("keyup",(e)=>{console.log(e.key)});
+                        DK.open(DK.keyboards.numpadex);
+                    },
+                },
+                {
                     text:"Dropdown",
                     dropdown:[
                         {
@@ -103,6 +113,11 @@
                                 console.log(2+2)
                             }
                         },
+                        {
+                            text:"but i will close this window",
+                            title:"close window",
+                            action:()=>{USUI.closeMenu(oiContainer)},
+                        }
                     ]
                 }
             ],

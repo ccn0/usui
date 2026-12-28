@@ -9,6 +9,9 @@ I also will try my best to keep backwards compatibility for as long as I can.
 
 * [Docs](#documentation)
   * [Setup](#setup)
+    * [Injecting CSS](#spawncss-parameters-object)
+    * [Global Object](#usui-global-object)
+    * [Themes](#themes)
   * [Schemas](#schemas)
   * [Notes](#behavior-notes)
   * [Popups](#popups)
@@ -28,7 +31,7 @@ To use USUI inside of a Userscript, add `@require https://usui.qog.app/lib/USUI.
 metadata block at the top of the Userscript. To inject CSS, use `USUI.spawnCSS()`.
 You can also include the source code itself as long as your script adheres to the terms
 detailed in the GPLv3 license. This might not matter if it's an open-source/personal Userscript.
-You can use USUI in projects that aren't Userscripts as well.
+You can use USUI in projects that aren't Userscripts as well, including HTML pages by including both `<script src="https://usui.qog.app/lib/USUI.js"></script>` and `<link rel="stylesheet" href="https://usui.qog.app/lib/USUI.css">` in the `<head>` of your page or app.
 
 #### Global Defaults
 
@@ -39,7 +42,7 @@ the 2 strings of CSS units.
 
 ##### Positions
 
-Positions are usually `[left, top]` because its way easier to grasp X and Y, but not Y and X.
+The order in the position properties are usually `[left-distance, top-distance]` because its way easier to grasp X then Y, but not Y then X.
 
 ##### Element Parameters
 
