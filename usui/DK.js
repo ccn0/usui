@@ -4,7 +4,7 @@
 */
 
 const DK = {
-    version: "0D01usui0.033beta",
+    version: "0D02usui0.033beta",
     theme: "USUI_popup_T_defaultdark",
     keyboards: {
         "QWERTY":{
@@ -146,17 +146,17 @@ const DK = {
 
                 keyBtn.addEventListener("touchstart", (e) => {
                     e.preventDefault();
-                    key.classList.add("USUI_M_dkkeydown");
+                    keyBtn.classList.add("USUI_M_dkkeydown");
                     for (let touch of e.changedTouches) startHold(touch.identifier);
                 });
 
                 keyBtn.addEventListener("touchend", (e) => {
-                    key.classList.remove("USUI_M_dkkeydown");
+                    keyBtn.classList.remove("USUI_M_dkkeydown");
                     for (let touch of e.changedTouches) stopHold(touch.identifier);
                 });
 
                 keyBtn.addEventListener("touchcancel", (e) => {
-                    key.classList.remove("USUI_M_dkkeydown");
+                    keyBtn.classList.remove("USUI_M_dkkeydown");
                     for (let touch of e.changedTouches) stopHold(touch.identifier);
                 });
 
