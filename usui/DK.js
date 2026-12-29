@@ -4,15 +4,15 @@
 */
 
 const DK = {
-    version: "0D03usui0.034beta",
-    theme: "USUI_popup_T_defaultdark",
+    version: "0D04usui0.034beta",
+    theme: "USUI_popup_T_DigitalKeys",
     keyboards: {
         "QWERTY":{
             rows:[
-                "qwertyuiop",
-                "asdfghjkl",
-                "zxcvbnm",
-                " {display:Space}"
+                "q|w|e|r|t|y|u|i|o|p",
+                "a|s|d|f|g|h|j|k|l|\\",
+                "/|z|x|c|v|b|n|m|.|,",
+                "Backspace| {display:Space}|Enter"
             ]
         },
         "numpad":{
@@ -32,7 +32,7 @@ const DK = {
             ]
         },
         "gdcr":{
-            style:"caps",
+            style:"height:64px;",
             rows:[
                 "1|w|2|c{display:build}| {display:shoot}",
                 "a|s|d|r{display:start}|Enter{display:back}",
@@ -48,7 +48,7 @@ const DK = {
             ...(keyboard.dropdownActions ?? []),
             {
                 text:"Toggle Lock",
-                title:"Toggles Locking Digital Keys Window",
+                title:"Toggles Locking Window Position",
                 action: () => {
                     if (popupContainer.dataset.locked == "true") {
                         delete popupContainer.dataset.locked;
@@ -66,6 +66,9 @@ const DK = {
                 }
             }
         ];
+        const popupContent = USUI.createPopupContent({
+            style: "padding: 0;flex-direction: column;",
+        });
         popupContainer = USUI.createPopup({
             stay: false, 
             position: ["0","0"],
@@ -75,20 +78,35 @@ const DK = {
             theme: DK.theme,
             buttons: [
                 {
+                    textContent: "-",
+                    title:"Minimize Keyboard",
+                    classes:["minimize"],
+                    style:"width:32px;",
+                    action:()=>{
+                        popupContent.classList.toggle("USUI_hidden");
+                        if (Array.from(popupContent.classList).includes("USUI_hidden")) {
+                            popupContainer.querySelector(".minimize").textContent = "+";
+                            popupContainer.querySelector(".minimize").title = "Maximize";
+                        } else {
+                            popupContainer.querySelector(".minimize").textContent = "-";
+                            popupContainer.querySelector(".minimize").title = "Minimize";
+                        }
+                    }
+                },
+                {
                     textContent: "...",
+                    style:"width:32px;",
                     title:"Open Digital Keys Options",
                     dropdown:dropdownPrime
-                }
+                },
             ]
         });
 
-        const popupContent = USUI.createPopupContent({
-            style: "padding: 0;display: block;flex-direction: column;",
-        });
 
         keyboard.rows.forEach(row => {
             const rowContainer = document.createElement("div");
             rowContainer.classList.add("USUI_M_bbContainer","USUI_M_bbButtons","USUI_M_dkrow");
+            rowContainer.style.cssText = keyboard.style;
             row.split("|").forEach(k => {
                 let ez = {
                     k: k.split("{")[0],
@@ -96,29 +114,63 @@ const DK = {
                 const keyBtn = document.createElement("div");
                 keyBtn.id = keyBtn.textContent = ez.k;
                 keyBtn.classList.add("USUI_button","USUI_M_dkkey");
-                // USUI.lib.__autoAttribute__([],{
-                //     listeners:{
-                //         pointerdown:()=>{
-                //             keyBtn.classList.add("USUI_M_dkkeydown");
-                //             document.dispatchEvent(new KeyboardEvent("keydown", {
-                //                 key: ez.k,
-                //                 code: ez.k,
-                //                 bubbles: true,
-                //             }));
-                //         },
-                //         pointerup: ()=>{
-                //             keyBtn.classList.remove("USUI_M_dkkeydown");
-                //             document.dispatchEvent(new KeyboardEvent("keyup", {
-                //                 key: ez.k,
-                //                 code: ez.k,
-                //                 bubbles: true,
-                //             }));
-                //         },
-                //     }},keyBtn
-                // );
                 console.log(k);
                 if (k.includes("{")) {
-                    console.log("supersettings")
+                    const parsedKeystring = parsePairs(k);
+                    console.log(parsedKeystring);
+                    if (parsedKeystring.display) keyBtn.textContent = parsedKeystring.display || ez.k;
+                };
+
+                function parsePairs(text) {
+                    function splitUnescaped(text, delimiter, maxSplits = Infinity) {
+                        const parts = [];
+                        let current = "";
+                        let escaped = false;
+                        let splits = 0;
+                        for (const char of text) {
+                            if (escaped) {
+                                current += char;
+                                escaped = false;
+                            } else if (char === "\\") {
+                                escaped = true;
+                            } else if (char === delimiter && splits < maxSplits) {
+                                parts.push(current);
+                                current = "";
+                                splits++;
+                            } else {
+                                current += char;
+                            };
+                        };
+                        if (escaped) current += "\\";
+                        parts.push(current);
+                        return parts;
+                    };
+
+                    let escaped = false;
+                    let start = -1;
+                    for (let i = 0; i < text.length; i++) {
+                        const char = text[i];
+
+                        if (escaped) {
+                            escaped = false;
+                        } else if (char === "\\") {
+                            escaped = true;
+                        } else if (char === "{") {
+                            start = i;
+                            break;
+                        };
+                    };
+                    if (start === -1) return {};
+                    const body = splitUnescaped(text.slice(start + 1), "}", 1)[0];
+                    const result = {};
+
+                    for (const item of splitUnescaped(body, ",")) {
+                        const pair = splitUnescaped(item, ":", 1);
+                        if (pair.length === 2) {
+                            result[pair[0]] = pair[1];
+                        };
+                    };
+                    return result;
                 };
                 
                 const holdIntervals = {};
@@ -182,3 +234,4 @@ const DK = {
         document.body.appendChild(popupContainer);
     }
 };
+DK.kb = DK.keyboards;
