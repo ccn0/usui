@@ -4,7 +4,7 @@
 */
 
 const DK = {
-    version: "0D04usui0.034beta",
+    version: "0D04usui0.035beta",
     theme: "USUI_popup_T_DigitalKeys",
     keyboards: {
         "QWERTY":{
@@ -38,6 +38,15 @@ const DK = {
                 "a|s|d|r{display:start}|Enter{display:back}",
             ]
         },
+        "gdcrz":{
+            style:"height:64px;",
+            rows:[
+                "1|w|2|c{display:build}| {display:shoot}",
+                "a|s|d|r{display:start}|Enter{display:back}",
+                "`|z|!|\\|Shift{sticky:true}",
+                "~|}|p|o",
+            ]
+        },
     },
     open: (keyboard = {
         title: "QWERTY",
@@ -47,7 +56,7 @@ const DK = {
         let dropdownPrime = [
             ...(keyboard.dropdownActions ?? []),
             {
-                text:"Toggle Lock",
+                text:"Lock/Unlock",
                 title:"Toggles Locking Window Position",
                 action: () => {
                     if (popupContainer.dataset.locked == "true") {
@@ -76,14 +85,16 @@ const DK = {
             classes: ["USUI_M_dkboard"],
             title: "Digital Keys",
             theme: DK.theme,
+            fencing: keyboard.fencing ?? false,
             buttons: [
                 {
                     textContent: "-",
-                    title:"Minimize Keyboard",
+                    title:"Minimize",
                     classes:["minimize"],
                     style:"width:32px;",
                     action:()=>{
                         popupContent.classList.toggle("USUI_hidden");
+                        popupContainer.querySelector(".USUI_titlespan").classList.toggle("USUI_hidden");
                         if (Array.from(popupContent.classList).includes("USUI_hidden")) {
                             popupContainer.querySelector(".minimize").textContent = "+";
                             popupContainer.querySelector(".minimize").title = "Maximize";
